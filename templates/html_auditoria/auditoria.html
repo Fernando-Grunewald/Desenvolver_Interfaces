@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}
+Auditoria
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auditoria.css') }}">
+
+<div class="container_auditoria">
+
+    <div class="titulo">
+        <h1>Auditorias</h1>
+            <div class="exportacoes">
+                <a <a href="{{ url_for('auditoria_excel', acao=acao, entidade=entidade, usuario_id=usuario_id) }}" class="botao_excel"> EXPORTAR EM TABELAS </a> </a>
+                <a href="{{ url_for('auditoria_pdf', acao=acao, entidade=entidade, usuario_id=usuario_id) }}" class="botao_pdf">EXPORTAR EM DOCUMENTO</a>
+            </div>
+    </div>
+
+    <form action="{{ url_for('auditoria') }}" method="GET">
+
+        <div class="campos_pesquisa">
+            <label for="acao">Ação</label>
+            <input
+            class="aba_pesquisa"
+                type="text"
+                id="acao"
+                name="acao"
+                value="{{ acao or ''}}"
+                placeholder="Ex: LOGOU_SUCESSO"
+            >
+    
+            <label for="entidade">Entidade</label>
+            <input 
+                class="aba_pesquisa"
+                type="text"
+                id="entidade"
+                name="entidade"
+                value="{{ entidade or '' }}"
+                placeholder="Ex: USUARIO"
+            >
+    
+            <label for="usuario_id">ID do usuário</label>
+            <input
+                class="aba_id"
+                type="text"
+                id="usuario_id"
+                name="usuario_id"
+                value="{{ usuario_id or ''}}"
+                placeholder="Ex: 1"
+            >
+        </div>
+        
+        <div class="filtros">
+            <button type="submit">Filtrar</button>
+            <a href="{{ url_for('auditoria') }}">Limpar</a>
+        </div>
+    </form>
+
+        <div class = "dropdown_list">
+            {% for auditoria in auditorias %}
+
+                <div class="card_auditoria">
+
+                    <span>
+
+                        {% if auditoria.acao == 'LOGOU_SUCESSO' %}
+                            Login realizado
+
+                        {% elif auditoria.acao == 'LOGIN_FALHA' %}
+                            Falha no login
+
+                        {% elif auditoria.acao == 'LOGOUT' %}
+                            Logout
+
+                        {% elif auditoria.acao == 'CADASTRO' %}
+                            Cadastro
+
+                        {% elif auditoria.acao == 'ALTERACAO' %}
+                            Alteração
+
+                        {% elif auditoria.acao == 'EXCLUSAO' %}
+                            Exclusão
+
+                        {% else %}
+                            {{ auditoria.acao }}
+                        {% endif %}
+                    </span>
+
+                    <span>
+                        {{ auditoria.data_hora }}
+                    </span>
+                        
+                    <div>
+                        <strong>
+                            ID da auditoria:
+                        </strong>
+                        {{ auditoria.id }}
+                    </div>    
+
+                    <div>
+
+                        <strong>
+                            Usuário responsável:
+                        </strong>
+
+                        {% if auditoria.usuario_id %}
+                            #{{ auditoria.usuario_id }} - {{ auditoria.usuario }}
+                        {% else %}
+                            Não identificado
+                        {% endif %}
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Entidade:
+                        </strong>
+
+                        {{ auditoria.entidade }}
+
+                        {% if auditoria.entidade_id %}
+                            #{{ auditoria.entidade_id }}
+                        {% endif %}
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            IP:
+                        </strong>
+
+                        {{ auditoria.ip or 'Não informado' }}
+
+                    </div>
+
+                {% if auditoria.descricao %}
+
+                    <div class="auditoria-descricao">
+
+                        <strong>
+                            Descrição
+                        </strong>
+
+                        <p>
+                            {{ auditoria.descricao }}
+                        </p>
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% else %}
+
+                    <div class="auditoria-vazia">
+
+                        <h2>
+                            Nenhum registro encontrado
+                        </h2>
+
+                        <p>
+                            Não existem registros de auditoria para os filtros informados.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+        </div>
+
+</div>
+{% endblock %}

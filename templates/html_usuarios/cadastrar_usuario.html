@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %} Novo Usuário {% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios/cadastrar.css') }}">
+
+<div class="container_cadastrar">
+
+    {% if erro %}
+        <div class="usuario_erro">
+            {{ erro }}
+        </div>
+    {% endif %}
+
+    <div class="titulo">
+        <h1>Cadastrando novo usuário...</h1>
+    </div>
+
+    <form action="{{ url_for('cadastrar_usuario') }}" method="POST" class="formulario_cadastro">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <div class="campo_cadastro">
+            <label for="usuario">Usuário (E-mail)</label>
+            <input 
+                type="email"
+                id="usuario"
+                name="usuario"
+                value="{{ dados.usuario if dados else '' }}"
+                required
+                placeholder="exemplo@email.com"
+            >
+        </div>
+
+        <div class="campo_cadastro">
+            <label for="nascimento">Data de Nascimento</label>
+            <input 
+                type="date"
+                id="nascimento"
+                name="nascimento"
+                value="{{ dados.nascimento if dados else '' }}"
+                required
+            >
+        </div>
+
+        <div class="campo_cadastro">
+            <label for="perfil">Perfil</label>
+            <select name="perfil" id="perfil" required>
+                <option value="">Selecione o tipo</option>
+                <option value="usuario"
+                {% if dados and dados.perfil == "usuario" %}
+                selected
+                {% endif %}
+                >Usuário</option>
+
+                <option value="administrador"
+                {% if dados and dados.perfil == "administrador" %}
+                selected
+                {% endif %}
+                >Administrador</option>
+            </select>
+        </div>
+
+        <div class="campo_cadastro">
+            <label for="senha">Senha</label>
+            <input 
+                type="password"
+                id="senha"
+                name="senha"
+                minlength="8"
+                required
+                placeholder="Mínimo de 8 caracteres"
+            >
+        </div>
+
+        <div class="campo_cadastro">
+            <label for="confirmar_senha">Confirmar Senha</label>
+            <input 
+                type="password"
+                id="confirmar_senha"
+                name="confirmar_senha"
+                minlength="8"
+                required
+                placeholder="Repita a senha"
+            >
+        </div>
+
+        <div class="campo_opcoes">
+            <button type="submit" class="btn-salvar">Cadastrar</button>
+            <a href="{{ url_for('usuarios') }}" class="cancelar">Cancelar</a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

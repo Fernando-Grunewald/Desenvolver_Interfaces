@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %} Usuários Cadastrados {% endblock %}
+
+{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuarios/usuarios.css') }}">
+
+    <div class="container_usuarios">
+    
+        <div class="container_cards">
+
+                <div class="usuarios_legenda">
+                    <h2>Avatar</h2>
+                    <h2>E-mail</h2>
+                    <h2>Data de Nascimento</h2>
+                    <h2>Cargo</h2>
+                    <h2>Ações</h2>
+                </div>
+
+
+            {% for usuario in usuarios %}
+            
+                <div class="card">
+
+                    <div class="card_foto">
+                        <img src="{{ url_for('imagem_usuario', usuario_id=usuario[0]) }}" alt="Foto de {{ usuario[1] }}" class="imagem_avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    </div>
+
+                    <h2 class="email"> 
+                        {{ usuario[1] }}
+                    </h2>
+
+                    <p class="card_info">
+                        <strong>Nascimento:</strong> {{ usuario[2] }}
+                    </p>
+
+                    <span 
+                        class="card_perfil
+                            {% if usuario[3] == 'administrador'%}
+                                administrador
+                            {% endif %}
+                            ">
+                        {% if usuario[3] == 'administrador' %}
+                            Administrador
+                        {% else %}
+                            Usuário
+                        {% endif %}
+                    </span>
+
+
+                    <div class="card_acoes">
+
+                        <a href="{{ url_for('editar_usuario', usuario_id=usuario[0]) }}" class="btn_editar">Editar
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="icone_editar">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                          </a>                        
+                    
+                        {% if usuario[0] != session.get('usuario_id') %}
+    
+                            <form action="{{ url_for('excluir_usuario', usuario_id=usuario[0]) }}" method="POST" class="form_excluir">
+                                
+                                <input hidden type="text" name="csrf_token" value="{{ csrf_token() }}">
+                                
+                                <button type="submit" class="excluir">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            
+                            </form>
+                        
+                        {% endif %}
+    
+                    </div>
+
+                </div>
+
+                
+
+            {% else %}
+
+                <p>Nenhum usuário encontrado. <span>Crie mais!</span></p>
+
+            {% endfor %}
+
+            <div class="titulo">
+                <a href="{{ url_for('cadastrar_usuario') }}" class="btn_cadastrar"> + Criar novo usuário</a>
+            </div>
+
+        </div>
+
+    </div>
+    
+{% endblock %}

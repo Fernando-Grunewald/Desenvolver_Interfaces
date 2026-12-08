@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %} Homezin {% endblock %}
+
+{% block content %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+
+    <div class="principal">
+        <h1 class="database">Bem-vindo a <span>Fernando $ervice Database</span> !</h1>
+        <a href="/logout" class="deslogar">Deslogar</a>
+    </div>
+
+{% endblock %}

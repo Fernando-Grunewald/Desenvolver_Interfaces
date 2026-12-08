@@ -1,0 +1,241 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+html {
+  height: 100%;
+}
+  
+body {
+  background-color: #f5f5f5;
+  color: #333333;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container-principal {
+  flex: 1;
+  width: 90%;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px dotted transparent;
+  border-image: linear-gradient(90deg, #76ddf7, #ffc17b) 1;
+  box-sizing: border-box;
+}
+
+.icone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.imagem_avatar {
+  width: 60px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.151);
+}
+.imagem_avatar:hover {
+  border: 1px solid #76ddf7;
+  transition: all 1s;
+}
+
+.container {
+  flex: 1;
+  display: flex;
+  width: 100%;
+}
+
+.navbar {
+  padding: 1rem 0;
+}
+
+.navbar .container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #76ddf7;
+  text-decoration: none;
+  text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.151);
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: rgb(255, 255, 255);
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  color: #555555;
+  background-color: transparent;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.dropdown-btn:hover {
+  color: #00ccff;
+  background-color: #e2fcfb;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  left: 0;
+  background-color: #ffffff;
+  min-width: 160px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.dropdown-content a {
+  color: #555555;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 0.95rem;
+  font-weight: bold;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-content a:hover {
+  background-color: rgb(255, 232, 169);
+  color: #1f1f1f;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+footer {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  text-align: center;
+  background-color: #ffffff;
+  font-size: clamp(10px, 1.5vw, 12px);
+  color: #555555;
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+footer a {
+  text-decoration: none;
+  color: #555555;
+  font-weight: bold;
+}
+
+footer a:hover {
+  color: #ffc17b;
+  font-size: clamp(0.6rem, 1.6vw, 1rem);
+  transition: all 0.6s ease;
+}
+
+.menu-checkbox {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 2rem;
+  color: #ffc17b;
+  cursor: pointer;
+  user-select: none;
+  z-index: 1000;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .nav-bar .container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 250px;
+    height: 100dvh;
+    background-color: #ffffff;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 80px 20px 20px 20px;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+    transition: right 0.4s ease;
+    z-index: 999;
+    gap: 10px;
+  }
+
+  .database {
+    letter-spacing: 2px ;
+    font-size: 1.4rem;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .menu-checkbox:checked ~ .nav-links {
+    right: 0;
+  }
+
+  .dropdown {
+    width: 100%;
+  }
+
+  .dropdown-btn {
+    width: 100%;
+    text-align: left;
+  }
+
+  .dropdown-content {
+    position: static; 
+    box-shadow: none;
+    border: none;
+    border-left: 2px solid #ffc17b;
+    border-radius: 0;
+    margin-left: 10px;
+    }
+
+}

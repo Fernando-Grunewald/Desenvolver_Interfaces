@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Fernando Alves Grunewald {% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+<body> 
+
+    <header>
+        <div class="wrapper">
+            <nav class="navbar">
+                <div class="container">
+                    <div class="icone">
+
+                        <a href="/" class="logo">F$</a>
+                        
+                        <a href="{{ url_for('perfil') }}" class="link_avatar">
+                            <img 
+                                src="{{ url_for('imagem_perfil') }}" 
+                                alt="Foto_Usuário" 
+                                class="imagem_avatar">
+                        </a>
+                        
+
+                    </div>
+
+                    <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+                    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+                    <div class="nav-links">
+
+                        <div class="dropdown">
+                            <a href="/auditoria" class="dropdown-btn">Auditoria</a>
+                        </div>
+                        
+                        <div class="dropdown">
+                            <a href="/usuarios" class="dropdown-btn">Usuários</a>
+                        </div>
+
+                        <div class="dropdown">
+                            <a href="{{ url_for('perfil') }}" class="dropdown-btn">Conta</a>
+                        </div>
+
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-btn">Lista 1</a>
+                            <div class="dropdown-content">
+                                <a href="/lista_1">Home</a>
+                                <a href="/perfil">Perfil</a>
+                                <a href="/megatech">Megatech</a>
+                                <a href="/github">Github</a>
+                                <a href="/pacotes">Pacotes</a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-btn">Lista 2</a>
+                            <div class="dropdown-content">
+                                <a href="/lista_2">Home</a>
+                                <a href="/formulario">Formulário</a>
+                                <a href="/Imagens">Imagens</a>
+                                <a href="/Links">Links</a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-btn">Lista 3</a>
+                            <div class="dropdown-content">
+                                <a href="/lista_3">Home</a>
+                                <a href="/formularios">Formulários</a>
+                                <a href="/divs_spans">Divs e Spans</a>
+                                <a href="/listas">Listas</a>
+                                <a href="/tabelas">Tabelas</a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-btn">Lista 5</a>
+                            <div class="dropdown-content">
+                                <a href="/lista_5">Home</a>
+                                <a href="/login">Login</a>
+                                <a href="/cards">Cards</a>
+                                <a href="/posicoes">Posições</a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container-principal">
+        {% block content %} {% endblock %}
+    </main>
+    
+    <footer>
+        <p> <a href="/">Home Principal</a> | Desenvolvido por Fernando Alves Grunewald | Turno: Manhã </p>
+    </footer>
+</body>
+</html>

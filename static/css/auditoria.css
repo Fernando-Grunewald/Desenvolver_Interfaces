@@ -1,0 +1,190 @@
+.container_auditoria {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    min-height: 80dvh;
+}
+
+.titulo {
+    margin-bottom: 1.4rem;
+    color: #000000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exportacoes {
+    display: flex;
+    gap: 2rem;
+}
+
+.botao_excel {
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    padding: 12px;
+    border-radius: 5px;
+    color: #000000;
+    font-size: clamp(12px, 18px, 20px);
+    text-decoration: none;
+    letter-spacing: 1.2px;
+}
+
+.botao_excel:hover {
+    background-color: #5dcc53;
+    color: #ffffff;
+    border: none;
+    transition: all 0.5s ease;
+    transform: translateY(-1px);
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.botao_pdf {
+    border: 1px solid #050505;
+    background-color: #ffffff;
+    padding: 12px;
+    border-radius: 5px;
+    color: #000000;
+    font-size: clamp(16px, 18px, 20px);
+    text-decoration: none;
+    letter-spacing: 1.2px;
+}
+
+.botao_pdf:hover {
+    background-color: #ff0a0a;
+    color: #ffffff;
+    border: none;
+    transition: all 0.5s ease;
+    transform: translateY(-1px);
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card_auditoria {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 12px;
+    display: grid;
+    gap: 10px;
+    box-sizing: border-box;
+    border: 0px solid transparent;
+}
+
+.card_auditoria:hover {
+    box-shadow: 1px 1px 10px rgb(153, 153, 153);
+    transform: translateY(-3px);
+    transition: all 0.6s ease;
+    border: 1px solid #ffc17b;
+    outline: none;
+    background-color: #ffa946da;
+}
+
+form {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.aba_pesquisa {
+    padding: 8px;
+    width: 150px;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    outline: none;
+}
+
+.aba_pesquisa::placeholder, .aba_id::placeholder {
+    color: white;
+    transition: all 0.4s ease;
+}
+
+.aba_pesquisa:focus {
+    width: 250px;
+}
+
+.aba_pesquisa:focus::placeholder, .aba_id:focus::placeholder {
+    color: #c0c0c0
+}
+
+.aba_id {
+    padding: 8px;
+    width: 70px;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    outline: none;
+}
+
+.container_auditoria form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.container_auditoria form button, .container_auditoria form a {
+    padding: 8px 15px;
+    background-color: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    border: 1px solid black;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dropdown_list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 1.8rem;
+}
+
+.auditoria-descricao {
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+@media (max-width: 768px) {
+
+    .container_auditoria {
+        padding: 0px 0px;
+    }
+
+    .titulo {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0.2rem;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    /* .aba_pesquisa {
+        max-width: 80%; nao consigo botar em 80%
+    } */
+
+    .aba_pesquisa, .aba_id {
+        margin: 8px;
+    }
+
+    .campos_pesquisa {
+        display: flex;
+        justify-content: none;
+        flex-direction: column;
+    }
+
+    .filtros {
+        display: flex;
+        gap: 3rem;
+    }
+
+    .exportacoes {
+        gap: 1.2rem;
+        padding-top: 20px;
+    }
+}

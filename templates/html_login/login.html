@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/login.css">
+    <title>Login</title>
+</head>
+<body>
+    
+    <main>
+
+        <div class="container_login">
+
+            <i style="--cor: #000000;"></i>
+            <i style="--cor: #76ddf7;"></i>
+            <i style="--cor: #ffc17b;"></i>
+
+            <form action="/entrar" method="POST" class="login">
+                <input hidden type="text" name="csrf_token" value="{{ csrf_token() }}">
+                    <legend>Login</legend>
+
+                    <div class="campo">
+                        <input type="text" id="usuario" name="usuario" placeholder="usuario" required>
+                    </div>
+
+                    <div class="campo">
+                        <input type="password" id="senha" name="senha" placeholder="senha" required>
+                    </div>
+
+                    <div class="btns">
+                        <button type="submit"> Entrar </button>
+                        <a href="/cadastro"> Cadastrar </a>
+                    </div>
+            </form>
+
+        </div>
+    </main>
+
+    <!-- <footer>
+        <p> Desenvolvido por Fernando Alves Grunewald | Turma: TDS Manhã | 14/08/2026 </p>
+    </footer> -->
+    
+</body>
+</html>

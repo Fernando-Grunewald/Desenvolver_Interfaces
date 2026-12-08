@@ -1,0 +1,31 @@
+.container_editar {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    min-height: 80dvh;    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.titulo {
+    margin-bottom: 1.4rem;
+    color: #76ddf7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.formulario_editar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 90%;
+    max-width: 1600px;
+    justify-content: center;
+    align-content: center;
+    border-radius: 8px;
+    box-sizing: border-box;
+}

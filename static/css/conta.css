@@ -1,0 +1,203 @@
+.container_conta {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0.2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.titulo {
+    color: #000000;
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: 1rem;
+    margin-bottom: 1.2rem;
+    
+}
+
+.formulario_conta {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.enfeite_container {
+    background-image: linear-gradient(90deg, #76ddf7, #ffc17b);
+    background-size: 200% 100%;
+    padding: 1.5rem;
+    border-radius: 10px 10px 0 0;
+    animation: enfeite_animado 7s infinite alternate;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes enfeite_animado {
+    0% { background-position-x: 0%; }
+    100% { background-position-x: 100%; }
+}
+
+.conta_acima {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.email {
+    background-color: transparent;
+    font-size: clamp(16px, 1.5vw, 22px);
+    border: none;
+    outline: none;
+    width: 100%;
+}
+
+.foto_perfil {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid #000000;
+}
+
+.bem_vindo {
+    font-size: clamp(18px, 2vw, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.conta {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    background-color: #ffffff;
+    padding: 2.5rem;
+    box-sizing: border-box;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.conta_esquerda {
+    flex: 1;
+    border-right: 1px solid #eaeaea;
+    padding-right: 1.5rem;
+}
+
+.perfil_informacoes {
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+label {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.campo_info {
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.campo_info input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    width: 100%;
+    background-color: #f7f7f7;
+    box-sizing: border-box;
+}
+
+.conta_direita {
+    flex: 1;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.escolhe_foto {
+    color: #000000;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.upload_foto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: auto;
+}
+
+.botoes .botao_salvar, .botoes .botao_cancelar {
+    font-size: 16px;
+    padding: 14px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.botao_salvar {
+    background-color: #76ddf7;
+    border: 1px solid #76ddf7;
+    color: #555555;
+    flex: 1;
+}
+
+.botao_cancelar {
+    background-color: #ffc17b;
+    border: 1px solid #ffc17b;
+    color: #555555;
+    flex: 1;
+}
+
+.botao_salvar:hover, .botao_cancelar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.usuario_erro {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: end;
+    padding-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .conta {
+        flex-direction: column;
+        padding: 1.5rem;
+    }
+
+    .conta_esquerda {
+        border-right: none;
+        border-bottom: 1px solid #eaeaea;
+        padding-right: 0;
+        padding-bottom: 1.5rem;
+    }
+
+    .botoes {
+        flex-direction: column;
+    }
+}

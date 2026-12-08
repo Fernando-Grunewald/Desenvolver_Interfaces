@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}
+Conta
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/conta.css') }}">
+
+<div class="container_conta">
+
+    <div class="titulo">
+        <h1>Informações de Conta</h1>
+    </div>
+    
+    <form class="formulario_conta" action="{{ url_for('perfil') }}" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" hidden >
+    
+    <div class="enfeite_container">
+        
+    </div>
+
+    <div class="conta">
+
+        <div class="conta_esquerda">
+
+            <div class="conta_acima">
+                <img src="{{ url_for('imagem_perfil') }}" alt="Foto_Usuário" class="foto_perfil">
+            
+                <div class="bem_vindo">
+                    Bem vindo! 
+                        <input type="email" id="usuario" name="usuario" value="{{ usuario[1] }}" class="email" required>
+                </div>
+            </div>
+        
+            <div class="perfil_informacoes">
+                <div class="campo_info">
+                    <label for="nascimento">
+                        Data de nascimento
+                    </label>
+                
+                    <input type="date" id="nascimento" name="nascimento" value="{{ usuario[2] }}" required>
+                </div>
+            
+                <div class="campo_info">
+                    <label for="perfil">
+                        Perfil
+                    </label>
+            
+                    <input type="text" id="perfil" value="{{ usuario[3] }}" disabled>
+                </div>
+            
+                <div class="campo_info">    
+                    <label for="senha">
+                        Nova senha
+                    </label>
+            
+                    <input type="password" id="senha" name="senha" minlength="8">
+                </div>
+            
+                <div class="campo_info">
+                    <label for="confirmar_senha">
+                        Confirmar nova senha
+                    </label>
+            
+                    <input type="password" id="confirmar_senha" name="confirmar_senha" minlength="8">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="conta_direita">
+
+            <input type="text" name="csrf_token" value="{{ csrf_token }}" hidden>
+    
+            <label class="escolhe_foto">
+                Mude para uma nova foto de perfil abaixo...
+            </label>
+    
+            <div class="upload_foto">
+                <label for="imagem" class="upload_area"></label>
+                
+                <label>Escolha foto JPG, PNG ou WEBP | Máximo de 5 MB</label>
+    
+                <input type="file" id="imagem" name="imagem" accept="image/jpeg,image/png,image/webp" class="imagem_input">
+            </div>
+
+            <div class="botoes">
+                <button type="submit" class="botao_salvar">
+                    Confirmar Alterações
+                </button>
+
+                <a href="/" class="botao_cancelar">
+                    Cancelar
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+            {% if erro  %}
+
+            <div class="usuario_erro">
+                {{ erro }}
+            </div>
+        
+            {% endif %}
+
+    </form>
+</div>
+
+{% endblock %}
+

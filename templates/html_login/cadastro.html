@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/cadastro.css">
+    <title>Cadastro</title>
+</head>
+<body>
+
+    <main>
+        <div class="container">
+            {% if erro %}
+                <p style="color: purple; text-align: center; z-index: 9999;">{{ erro }}</p>
+            {% endif %}
+            
+            <form action="{{ url_for('registrar') }}" method="POST" class="cadastro">
+                <input type="text" name="csrf_token" value="{{ csrf_token() }}" hidden>
+                <legend>Cadastro</legend>
+
+                <input type="email" id="usuario" name="usuario" required placeholder="Digite seu email...">
+                <br>
+
+                <input type="password" id="senha" name="senha" required placeholder="Digite uma senha...">
+                <br>
+
+
+                <input type="date" id="nascimento" name="nascimento" required placeholder="Data de Nascimento...">
+                <br>
+                
+                <div class="btns">
+                    <input type="submit" value="Cadastrar" id="cadastrar">
+                    <a href="{{ url_for('login') }}">Voltar</a>
+                </div>
+
+            </form>
+       
+        </div>
+
+    </main>
+
+</body>
+</html>

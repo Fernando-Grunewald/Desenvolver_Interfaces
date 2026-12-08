@@ -1,0 +1,42 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #e4ecff;
+    line-height: 2rem;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.card_limit {
+    box-sizing: border-box;
+    background-color: white;
+    border: 1px dashed #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+    box-shadow: 0 0 15px rgba(0, 89, 255, 0.3);
+    width: 100%;
+    width: clamp(300px, 60vw, 550px);
+    margin-top: 1rem;
+}
+
+a {
+    color: #7ed9fd;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}

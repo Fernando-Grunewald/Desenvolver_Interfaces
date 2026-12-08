@@ -1,0 +1,156 @@
+.container_usuarios {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    min-height: 80dvh;
+}
+
+.titulo {
+    margin: 2rem;
+    color: #000000;
+    align-items: center;
+}
+
+.btn_cadastrar {
+    background-color: #76ddf7b2;
+    border-radius: 10px;
+    font-size: 23px;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 15px 40px;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+}
+
+.btn_cadastrar:hover {
+    background-color: #76ddf7;
+    transition: all 0.3s ease;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.075);
+}
+
+.container_cards {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.075);
+}
+
+.usuarios_legenda {
+    width: 97%;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #000000;
+    margin-bottom: 22px;
+}
+  
+.card {
+    width: 97%;
+    padding: 2.2rem;
+    border-radius: 10px;
+    font-family: 'Courier New', Courier, monospace;
+    max-height: 300px;
+    display: flex;
+    gap: 4rem;
+    transition: box-shadow 0.5s ease;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+}
+
+.card:hover {
+    border-left: 4px solid #76ddf7;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.075);
+}
+
+.email {
+    font-weight: 100;
+    font-size: 18px;
+}
+
+.card_acoes {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn_editar {
+    display: flex;
+    gap: 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    justify-content: center;
+    align-items: center;
+}
+
+.icone_editar {
+    width: 30px;
+}
+
+.btn_editar:hover {
+    text-decoration: underline;
+    transition: all 0.3s ease;
+}
+
+.excluir {
+    width: 30px;
+    display: flex;
+    color: #ff2323e8;
+    border: 1px solid red;
+    background-color: transparent;
+    border-radius: 50%;
+}
+
+.excluir:hover {
+    background-color: #ff2323e8;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+
+/* <a href="/midia" class="atalho">
+
+<div class="icone">
+
+    <svg
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor">
+
+        <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" />
+
+    </svg>
+
+</div> *
+
+
+.atalho .icone {
+    width: 60px;
+
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background-color: #e7f1ff;
+
+    color: #0d6efd;
+
+    border-radius: 12px;
+
+    margin-bottom: 20px;
+}
