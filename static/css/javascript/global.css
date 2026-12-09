@@ -1,0 +1,9 @@
+* {
+    padding: 0px;
+    margin: 2rem;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(36, 36, 36);
+}

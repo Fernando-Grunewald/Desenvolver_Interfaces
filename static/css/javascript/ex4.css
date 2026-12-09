@@ -1,0 +1,26 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+body {
+    background-color: rgb(255, 255, 255);
+}
+
+h1 {
+    color: lightblue;
+}
+
+div {
+    margin: 12px;
+}
+
+.caixa {
+    border: 1px solid black;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+#produto {
+    border: 1px solid black;
+}

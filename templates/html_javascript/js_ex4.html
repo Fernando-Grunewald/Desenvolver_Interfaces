@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/javascript/ex4.css') }}">
+    <title>Exercício 4</title>
+</head>
+<body>
+
+    <div class="caixa">
+        <h1>Cadastrando de Produtos</h1>
+
+        <div>
+            <label for="nome_produto">Nome:</label>
+            <input type="text" id="nome_produto" placeholder="Digite aqui...">
+        </div>
+
+        <div>
+            <label for="preco">R$:</label>
+            <input type="number" min="01.00" id="preco" placeholder="01.00">
+        </div>
+
+        <div>
+            <label for="quantidade">Disponível:</label>
+            <input type="number" id="quantidade" min="1" placeholder="1">
+        </div>
+
+        <button type="button" id="cadastrar">Cadastrar</button>
+
+        <div id="produto"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/fundamentos/ex4_cadastro_produtos.js') }}"></script>
+</body>
+</html>

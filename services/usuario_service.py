@@ -48,7 +48,7 @@ class UsuarioService:
             perfil = perfil)
         
     def validar_senha(self, senha):
-        if self.senha is None or self.senha == "":
+        if senha is None or senha == "":
             raise ValueError("Digite uma senha!")
         
         if len(senha) < 6:

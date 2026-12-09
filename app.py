@@ -6,6 +6,7 @@ from controllers.html_basico_controller import HTMLBasicoController
 from controllers.login_controller import LoginController
 from controllers.usuario_controller import UsuarioController
 from controllers.auditoria_controller import AuditoriaController
+from controllers.javascript_controller import JavaScriptController
 
 from database.connection import BancoMySQL
 from database.tables import BancoTabelas
@@ -90,6 +91,7 @@ LoginController(app)
 HTMLBasicoController(app)
 UsuarioController(app)
 AuditoriaController(app)
+JavaScriptController(app)
 
 if __name__ == "__main__":
     app.run(debug=True)
