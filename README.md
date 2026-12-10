@@ -1,6 +1,7 @@
 # | Desenvolver Interfaces |
 
 * Para aprender Javascript
+* Desenvolver senso de UX/UI
 
 ### | EXTENÇÕES |
 * https://marketplace.visualstudio.com/items?itemName=wumbl3.rainbow-html
