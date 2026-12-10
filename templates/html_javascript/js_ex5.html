@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/javascript/ex5.css') }}">
+    <title>Exercício 5</title>
+</head>
+<body>
+
+    <header>
+        <h1>Cadastrando Estudantes</h1>
+    </header>
+
+    <main>
+
+        <h3>Exercício 5</h3>
+        <p>
+            Crie uma funcionalidade de cadastro de estudantes utilizando HTML e JavaScript 
+            dentro do projeto Flask. A página deverá possuir campos para informar o nome do 
+            estudante, a idade, o curso e a instituição de ensino. Crie um arquivo chamado 
+            cadastro_estudantes.js para desenvolver a funcionalidade. Utilize variáveis para 
+            armazenar as informações digitadas, organize os dados em um objeto JavaScript e 
+            apresente todas as informações na página após o usuário clicar no botão de 
+            cadastro. Utilize const e let adequadamente, respeitando as características de 
+            cada palavra-chave.
+        </p>
+
+        <section>
+                
+            <h3>Perfil do Estudante</h3>
+
+            <div>
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" placeholder="Digite o nome aqui...">
+            </div>
+
+            <div>
+                <label for="idade">Idade</label>
+                <input type="number" id="idade" min="16" placeholder="16">
+            </div>
+
+            <div>
+                <label for="curso">Curso</label>
+                <select id="curso">
+                    <option value="curso_tds">Análise e Desenvolvimento de Sistemas</option>
+                    <option value="curso_pm">Publicidade e Marketing</option>
+                    <option value="curso_pjd">Produção de Jogos Digitais</option>
+                    <option value="curso_ia">Inteligência Artificial</option>
+                    <option value="curso_ti">Informática</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="instituicao">Instituição de ensino</label>
+                <input type="text" id="instituicao">
+            </div>
+
+            <button type="button" id="cadastrar">Cadastrar-se</button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <a href="">Voltar</a>
+    </footer>
+        
+    <script src="{{ url_for('static', filename='js/fundamentos/ex5_cadastro_estudantes.js') }}"></script>
+</body>
+</html>
+
+
+
