@@ -1,11 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exercícios Javascript</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}
+    Exercícios Javascript
+{% endblock %}
+
+{% block content %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+
     <h1>Exercícios Javascript</h1>
 
     <ol>
@@ -18,6 +20,5 @@
         <li><a href="/javascript/js_ex7">Exercício</a></li>
         <li><a href="/javascript/js_ex8">Exercício</a></li>
     </ol>
-    
-</body>
-</html>
+
+{% endblock %}

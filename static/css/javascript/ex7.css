@@ -1,0 +1,72 @@
+.caixa {
+    max-width: 520px;
+    width: 100%;
+    margin: 24px auto;
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.caixa h1 {
+    color: #cf8e00;
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.caixa label {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.caixa input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #bdbdbd;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fafafa;
+    color: #222222;
+    margin-top: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.caixa input:focus {
+    outline: none;
+    border-color: #f7ca76;
+    background-color: #ffffff;
+}
+
+.caixa button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f7c476;
+    color: #1f1f1f;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.caixa button:hover {
+    background-color: #e9a956;
+}
+
+.caixa button:active {
+    transform: scale(1.01);
+}
+
+#resultado_salario {
+    min-height: 60px;
+    padding: 14px;
+    border: 1px dashed #363636;
+    border-radius: 10px;
+    background-color: #fcfcfc;
+    font-size: 1rem;
+    line-height: 1.5;
+}

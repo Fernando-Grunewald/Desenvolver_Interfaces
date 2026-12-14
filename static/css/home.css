@@ -4,6 +4,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
     max-width: 1280px;
     padding: 1rem;
     width: 100%;
@@ -13,6 +14,20 @@
 
 span {
     color: #7ce0ff;
+}
+
+.js a {
+    color: #ffaa5a;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 10px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.js a:hover {
+    color: #ffbc7c;
+    transition: all 0.3s;
 }
 
 .database {
