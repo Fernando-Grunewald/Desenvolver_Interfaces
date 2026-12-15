@@ -29,9 +29,7 @@ header {
   top: 0;
   z-index: 1000;
   width: 100%;
-  background-color: #ffffff;
   border-bottom: 1px dotted transparent;
-  border-image: linear-gradient(90deg, #76ddf7, #ffc17b) 1;
   box-sizing: border-box;
 }
 
@@ -149,9 +147,8 @@ footer {
   bottom: 0;
   width: 100%;
   padding: 10px;
-  text-align: center;
-  background-color: #ffffff;
-  font-size: clamp(10px, 1.5vw, 12px);
+  text-align: end;
+  font-size: clamp(10px, 1.5vw, 10px);
   color: #555555;
   margin-top: auto;
   margin-bottom: 0;

@@ -1,7 +1,7 @@
 .caixa {
-    max-width: 1600px;
+    max-width: 1200px;
     width: 100%;
-    margin: 24px auto;
+    margin: 12px auto;
     background-color: #ffffff;
     border: 1px solid #d9d9d9;
     border-radius: 15px;
@@ -13,9 +13,11 @@
 }
 
 .caixa h1 {
-    color: #cf8e00;
+    color: #26CEAA;
     font-size: 1.5rem;
     margin-bottom: 1rem;
+    padding: 1rem;
+    text-align: center;
 }
 
 .listas {
@@ -23,9 +25,9 @@
     gap: 20px;
 }
 
-/* .listas > *:not(:last-child) {
-    border-right: 1px dashed #d9d9d9;
-} */
+.listas > *:not(:last-child) {
+    border-right: 1px solid #d9d9d9;
+}
 
 .listas h3 {
     font-size: 1.3rem;
@@ -36,14 +38,6 @@
 .lista {
     flex: 1;
     padding: 20px;
-    border: 1px dashed #d9d9d9;
-    border-radius: 12px;
-}
-
-.lista:hover {
-    border-color: #222222;
-    background-color: #fdfdfd;
-    transition: all 0.3s ease;
 }
 
 .lista ol {
@@ -65,8 +59,8 @@ li a {
 li a:hover {
     font-size: 17px;
     color: #222222;
-    border-left: 2px solid #cf8e00;
-    border-radius: 5px;
+    border-left: 2px solid #26CEAA;
+    border-radius: 8px;
     padding: 10px;
     background-color: #fafafa;
     transition: color, font-size 0.3s ease;
