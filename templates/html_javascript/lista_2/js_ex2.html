@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Exercício 2
+{% endblock %}
+
+{% block content %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/javascript/lista_2/ex2.css') }}">
+    
+    <title>Lista 2 - Exercício 2</title>
+</head>
+<body>
+
+    <div class="caixa">
+        <h1>Operações de Atribuição</h1>
+        <br>
+        <span><p>Botão direito -> Inspecionar -> Console</p></span>
+        <br>
+        <p>
+            Exercício 2  
+            Desenvolva um programa em JavaScript que declare uma variável para armazenar 
+            um valor numérico inicial. Em seguida, utilize os operadores de atribuição 
+            simplificada, como +=, -=, *=, /= e %= para modificar o valor armazenado na 
+            variável. 
+            Utilize console.log() para apresentar o valor inicial e o resultado após cada 
+            operação. Ao finalizar, explique a diferença entre utilizar o operador de atribuição 
+            simples (=) e os operadores de atribuição simplificada.
+        </p>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/fundamentos/script_lista2/ex2_atribuicao.js') }}"></script>
+
+{% endblock %}
